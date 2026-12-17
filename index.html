@@ -353,7 +353,7 @@
         <li><img src="app/09-roteiro.webp" width="420" height="883" loading="lazy" alt="Tela Roteiro com saída às 7h e os lugares numerados, cada um com o horário e a explicação da IA"><span>Roteiro da IA</span></li>
         <li><img src="app/11-abrir-no-mapa.webp" width="420" height="883" loading="lazy" alt="Folha Abrir no mapa com a viagem dividida em 3 trechos para o Google Maps e a próxima parada para o Waze"><span>Abrir no mapa</span></li>
       </ul>
-      <p class="fonte">Capturas do app rodando num Android em 25/11, com a API e o worker locais. A tela de deslizar os cards ainda é provisória (#21), então os 25 "Bora" desta viagem foram gravados direto no banco: 2 lugares por cidade, os mesmos da medição.</p>
+      <p class="fonte">Capturas do app rodando num Android em 25/11, com a API e o worker locais. A tela de deslizar os cards ainda era provisória nesse teste (#21, entregue depois), então os 25 "Bora" desta viagem foram gravados direto no banco: 2 lugares por cidade, os mesmos da medição.</p>
       <div class="exemplo">
         <div class="cartao entrada">
           <h3>Entrada</h3>
@@ -445,10 +445,10 @@
         <h3>O que a medição muda no plano</h3>
         <ul>
           <li><strong>Mostrar os cards do OpenStreetMap antes do fim</strong> (#33): a primeira cidade fica pronta bem antes dos 26 minutos. <em>Feito em 25/11 (#102).</em></li>
-          <li><strong>Servidores próprios de OSRM e Overpass</strong> (#37): achar as cidades levou 9 minutos, e o Overpass público recusou duas rodadas por limite de uso. Enquanto isso, as cidades já coletadas passam a ser reaproveitadas entre viagens (#105).</li>
+          <li><strong>Servidores próprios de OSRM e Overpass</strong> (#37): achar as cidades levou 9 minutos, e o Overpass público recusou duas rodadas por limite de uso. <em>Fora do plano: em vez disso, as cidades já coletadas são reaproveitadas entre viagens (#105).</em></li>
           <li><strong>Cache do Instagram</strong>: com tudo em cache, ele é 84% do tempo. <em>Feito em 25/11: cache por lugar (#105).</em></li>
           <li><strong>Rota só no Brasil e pernoite no roteiro</strong>: os dois erros do exemplo acima. <em>Feito em 25/11 (#103 e #106).</em></li>
-          <li><strong>Gabarito de paradas reais</strong>: montar à mão a lista certa para duas rotas conhecidas e medir quantos lugares o app acerta, inventa ou deixa de fora, com cada fonte e cada IA.</li>
+          <li><strong>Gabarito de paradas reais</strong>: montar à mão a lista certa para duas rotas conhecidas e medir quantos lugares o app acerta, inventa ou deixa de fora, com cada fonte e cada IA. <em>Ainda não feito.</em></li>
         </ul>
       </div>
     </div>
@@ -471,7 +471,7 @@
       <span class="placa-titulo">Evolução</span>
       <h2>A estrada do semestre</h2>
       <div class="texto">
-        <p>Cada entrega da disciplina fecha com a tag <code>atividade-NN</code> no repositório e um release com o que mudou. Eu cuido do coletor e da IA; Emilly, das telas e do design system; Guilherme, de infraestrutura, dados e qualidade.</p>
+        <p>Cada entrega da disciplina fecha com a tag <code>atividade-NN</code> no repositório e um release com o que mudou. As tags da A09 à A12 marcam o mesmo código, porque os PRs dessas entregas foram revisados e integrados juntos em 25/11. Eu cuido do coletor e da IA; Emilly, das telas e do design system; Guilherme, de infraestrutura, dados e qualidade.</p>
         <p>A mesma história em slides, para a apresentação: <a href="https://claude.ai/artifact/6Khf5MqLSv33JXgoYnhar4">Desvio — Evolução do projeto</a> (atualizado em 25/11).</p>
       </div>
 
@@ -525,34 +525,65 @@
         <li class="entrega">
           <div class="marco"><span>A09</span></div>
           <div class="cartao">
-            <div class="cabeca"><h3>App conectado e primeira medição</h3><span class="status andamento">Em andamento</span></div>
+            <div class="cabeca"><h3>Triagem em conversa e primeira medição</h3><span class="status feita">Entregue</span></div>
             <ul>
-              <li>App falando com a API na <code>main</code>: Minhas viagens, Carregando, swipe com desfazer, triagem em conversa, detalhe do lugar, filtro por categoria e Perfil com exportar e apagar dados</li>
+              <li>Triagem em forma de conversa (#15) e app falando com a API na <code>main</code></li>
               <li>Viagem Alegrete → Vitória da Conquista medida com o código real (veja <a href="#resultados">Resultados</a>)</li>
-              <li>O que a medição mostrou já virou código: rota sem sair do Brasil, agenda por dia com pernoite e hotel, cards do OpenStreetMap antes do Google e cidades reaproveitadas entre viagens</li>
-              <li>Revisados, corrigidos e na <code>main</code>: aviso push, métricas das metas do PRD, Sentry, deploy numa VPS e builds do beta</li>
+              <li>Consumo da cota do Groq por linha de comando e decisão sobre o plano registrada (#41)</li>
+              <li>Builds do beta pelo EAS (#38)</li>
             </ul>
+            <div class="links"><a href="https://github.com/Lleooli/desvio/tree/atividade-09">Tag atividade-09</a><a href="https://github.com/Lleooli/desvio/releases/tag/atividade-09">Release</a></div>
           </div>
         </li>
-        <li class="entrega futura">
+        <li class="entrega">
           <div class="marco"><span>A10</span></div>
           <div class="cartao">
-            <div class="cabeca"><h3>Fechamento da Fase 1</h3><span class="status planejada">Planejada</span></div>
-            <p>Build de teste no celular, aviso push e métricas ligados, e uma viagem real, do login ao roteiro aberto no mapa.</p>
+            <div class="cabeca"><h3>Swipe e métricas</h3><span class="status feita">Entregue</span></div>
+            <ul>
+              <li>Swipe da parada com Bora, Passo e desfazer (#21)</li>
+              <li>Eventos de produto e painel das metas do PRD (#43)</li>
+            </ul>
+            <p><strong>Pendente:</strong> a viagem real de ponta a ponta que fecha a Fase 1 (#24).</p>
+            <div class="links"><a href="https://github.com/Lleooli/desvio/tree/atividade-10">Tag atividade-10</a><a href="https://github.com/Lleooli/desvio/releases/tag/atividade-10">Release</a></div>
           </div>
         </li>
-        <li class="entrega futura">
+        <li class="entrega">
           <div class="marco"><span>A11</span></div>
           <div class="cartao">
-            <div class="cabeca"><h3>Fase 2: medir a IA</h3><span class="status planejada">Planejada</span></div>
-            <p>Nova medição depois das correções, gabarito de paradas reais para duas rotas e o ranqueamento da IA contra o só por distância. O detalhe do lugar, o perfil e os cards antes do Google adiantaram para a A09.</p>
+            <div class="cabeca"><h3>Detalhe do lugar, perfil e aviso push</h3><span class="status feita">Entregue</span></div>
+            <ul>
+              <li>Detalhe do lugar (#28) e perfil com gosto aprendido, tema e intervalo padrão (#31)</li>
+              <li>Cards do OpenStreetMap no swipe enquanto os do Google chegam (#33)</li>
+              <li>Aviso push quando a busca da viagem termina (#39)</li>
+            </ul>
+            <p><strong>Pendente:</strong> medir o ranqueamento da IA contra o só por distância e montar o gabarito de paradas reais.</p>
+            <div class="links"><a href="https://github.com/Lleooli/desvio/tree/atividade-11">Tag atividade-11</a><a href="https://github.com/Lleooli/desvio/releases/tag/atividade-11">Release</a></div>
           </div>
         </li>
-        <li class="entrega futura">
+        <li class="entrega">
           <div class="marco"><span>A12</span></div>
           <div class="cartao">
-            <div class="cabeca"><h3>Fim da Fase 2 e beta fechado</h3><span class="status planejada">Planejada</span></div>
-            <p>API numa VPS, observabilidade ligada e testes com usuários. Filtros, edição do roteiro e exportar e apagar dados (LGPD) já estão no app.</p>
+            <div class="cabeca"><h3>Filtros, dados da pessoa e correções da medição</h3><span class="status feita">Entregue</span></div>
+            <ul>
+              <li>Filtro por categoria no swipe (#29) e refazer a triagem pelo perfil (#32)</li>
+              <li>Seus dados no Perfil: exportar, apagar a conta e política de privacidade (#40)</li>
+              <li>Rota sem sair do Brasil (#95), pernoite com hotéis (#104) e cidades reaproveitadas entre viagens (#93)</li>
+              <li>Arquivos de deploy da API e do worker, com Caddy e GitHub Actions (#10)</li>
+            </ul>
+            <div class="links"><a href="https://github.com/Lleooli/desvio/tree/atividade-12">Tag atividade-12</a><a href="https://github.com/Lleooli/desvio/releases/tag/atividade-12">Release</a></div>
+          </div>
+        </li>
+        <li class="entrega">
+          <div class="marco"><span>A16</span></div>
+          <div class="cartao">
+            <div class="cabeca"><h3>Observabilidade</h3><span class="status feita">Entregue</span></div>
+            <ul>
+              <li>Sentry no app e na API, sem variáveis locais nem endereços (#42)</li>
+              <li>Registro de cada etapa da busca em JSON, com o tempo que levou</li>
+              <li><a href="#video">Vídeo da evolução por entrega</a>, da A05 à A16</li>
+            </ul>
+            <p><strong>Pendente:</strong> beta com usuários (#44), viagem real de ponta a ponta (#24) e login com Google (#94).</p>
+            <div class="links"><a href="https://github.com/Lleooli/desvio/tree/atividade-16">Tag atividade-16</a><a href="https://github.com/Lleooli/desvio/releases/tag/atividade-16">Release</a></div>
           </div>
         </li>
       </ol>
@@ -564,7 +595,7 @@
       <span class="placa-titulo">Semana a semana</span>
       <h2>Diário a partir de 9 de novembro</h2>
       <div class="texto">
-        <p>Uma entrada por semana. As semanas que passaram vêm dos commits e PRs; as próximas são o plano combinado com o grupo, uma entrega da disciplina por semana, e viram registro conforme acontecem. Atualizado em 25/11.</p>
+        <p>As entradas vêm dos commits, PRs e releases. Atualizado em 16/12.</p>
       </div>
       <div class="semanas">
         <div class="cartao semana">
@@ -588,7 +619,7 @@
           </dl>
         </div>
         <div class="cartao semana">
-          <div class="cabeca"><span class="data">23/11 a 29/11</span><h3>A09 · App conectado e primeira medição</h3><span class="status andamento">Esta semana</span></div>
+          <div class="cabeca"><span class="data">23/11 a 29/11</span><h3>A09 · App conectado e primeira medição</h3><span class="status feita">Feita</span></div>
           <dl>
             <dt>24/11 · Leonardo</dt><dd>Revisão e merge de #76, #78, #79, #81, #83 e #85, com correções: o plano B do ranqueamento não vai mais para o cache, a tela Roteiro só chama a IA quando as decisões mudam e Nova viagem oferece carro, moto e bicicleta. O app conectado à API chega na <code>main</code>.</dd>
             <dt>24/11 · Emilly</dt><dd>Minhas viagens (#83) e Carregando com as etapas da busca (#85).</dd>
@@ -599,27 +630,16 @@
           </dl>
         </div>
         <div class="cartao semana">
-          <div class="cabeca"><span class="data">30/11 a 06/12</span><h3>A10 · Fechamento da Fase 1</h3><span class="status planejada">Plano</span></div>
+          <div class="cabeca"><span class="data">30/11 a 13/12</span><h3>A16 · Release da nona entrega</h3><span class="status feita">Feita</span></div>
           <dl>
-            <dt>Emilly</dt><dd>Ajustes do teste das telas no celular, nos temas claro e escuro.</dd>
-            <dt>Leonardo</dt><dd>Nova medição da mesma viagem depois das correções; gabarito de paradas reais para duas rotas conhecidas.</dd>
-            <dt>Guilherme</dt><dd>A viagem real de ponta a ponta no celular (#24), já com aviso push e métricas ligados.</dd>
+            <dt>11/12 · Emilly</dt><dd>Tag e release <a href="https://github.com/Lleooli/desvio/releases/tag/atividade-16">atividade-16</a>, com a observabilidade que entrou na <code>main</code> em 25/11. Não houve código novo no período.</dd>
           </dl>
         </div>
         <div class="cartao semana">
-          <div class="cabeca"><span class="data">07/12 a 13/12</span><h3>A11 · Detalhe, perfil e medição da IA</h3><span class="status planejada">Plano</span></div>
+          <div class="cabeca"><span class="data">14/12 a 17/12</span><h3>A18 e A19 · Fechamento da disciplina</h3><span class="status feita">Feita</span></div>
           <dl>
-            <dt>Emilly</dt><dd>Ajustes de uso que aparecerem no teste com o grupo.</dd>
-            <dt>Leonardo</dt><dd>Ranqueamento só por distância contra o da IA, medido pelas escolhas do swipe (NDCG), e o gabarito comparado com cada fonte e cada IA.</dd>
-            <dt>Guilherme</dt><dd>Observabilidade completa (#42) e preparação do beta.</dd>
-          </dl>
-        </div>
-        <div class="cartao semana">
-          <div class="cabeca"><span class="data">14/12 a 20/12</span><h3>A12 · Fim da Fase 2 e beta fechado</h3><span class="status planejada">Plano</span></div>
-          <dl>
-            <dt>Emilly</dt><dd>Telas do beta revisadas com quem testou.</dd>
-            <dt>Leonardo</dt><dd>Conferir a decisão do Groq (#41, já tomada em 25/11) com o uso real do beta.</dd>
-            <dt>Guilherme</dt><dd>Beta fechado com usuários (#44).</dd>
+            <dt>16/12 · Emilly</dt><dd><a href="#video">Vídeo da evolução por entrega</a>, com o app de quatro versões em funcionamento, e o texto com as ferramentas e os modelos usados nos vídeos.</dd>
+            <dt>Próximos passos</dt><dd>Viagem real de ponta a ponta (#24), login com Google (#94), gabarito de paradas reais, ranqueamento da IA contra o só por distância e beta com usuários (#44).</dd>
           </dl>
         </div>
       </div>
