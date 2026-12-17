@@ -1,0 +1,218 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:05.102
+Este é o Desvio, um app de celular que monta
+viagens por terra: de carro, moto ou
+
+00:00:05.102 --> 00:00:05.670
+bicicleta.
+
+00:00:05.670 --> 00:00:10.270
+A pessoa informa o trajeto, o app sugere
+lugares no caminho, e a inteligência
+
+00:00:10.270 --> 00:00:12.480
+artificial ajuda a ordenar o roteiro.
+
+00:00:12.480 --> 00:00:16.829
+Neste vídeo, mostramos o que mudou a cada
+entrega, com o app de cada versão em
+
+00:00:16.829 --> 00:00:17.610
+funcionamento.
+
+00:00:17.610 --> 00:00:23.450
+A narração é de uma voz sintética, e as
+viagens na tela usam dados de demonstração.
+
+00:00:24.470 --> 00:00:27.050
+Na atividade cinco, montamos a fundação.
+
+00:00:27.050 --> 00:00:32.096
+O documento de requisitos, com dezenove
+histórias de usuário, o design system, o app
+
+00:00:32.096 --> 00:00:34.920
+em Expo e o coletor em Python, com oito
+testes.
+
+00:00:34.920 --> 00:00:38.670
+O app já navegava, mas repare: cada tela era
+provisória.
+
+00:00:38.670 --> 00:00:42.430
+Ela só mostrava a rota e as histórias que
+deveria atender.
+
+00:00:43.440 --> 00:00:45.780
+Na atividade seis, a tela não mudou.
+
+00:00:45.780 --> 00:00:47.440
+O avanço foi no servidor.
+
+00:00:47.440 --> 00:00:51.772
+A busca dos lugares passou a rodar em uma
+fila, com um processo separado, sem
+
+00:00:51.772 --> 00:00:52.560
+prender o app.
+
+00:00:52.560 --> 00:00:56.330
+E entrou a IA, com modelos abertos, no Groq.
+
+00:00:56.330 --> 00:00:59.720
+Ela faz a triagem, ordena os lugares e monta
+o roteiro.
+
+00:00:59.720 --> 00:01:05.409
+Se a IA falhar, ou demorar mais de dez
+segundos, entra o plano B: uma ordem
+
+00:01:05.409 --> 00:01:08.140
+estatística, sem erro para a pessoa.
+
+00:01:09.140 --> 00:01:15.046
+Na sete, criamos os componentes do design
+system: botões, placas, a estrada e o card
+
+00:01:15.046 --> 00:01:15.840
+de deslizar.
+
+00:01:15.840 --> 00:01:20.777
+No servidor, entraram o banco de dados no
+Supabase, a validação do login e o direito
+
+00:01:20.777 --> 00:01:22.540
+de exportar e apagar os dados.
+
+00:01:22.540 --> 00:01:24.450
+Foi também uma mudança de rota.
+
+00:01:24.450 --> 00:01:29.180
+Tiramos o modo avião, e o Desvio passou a
+ser só para viagens por terra.
+
+00:01:30.180 --> 00:01:34.190
+Na oito, o app se conectou ao servidor, e as
+telas ganharam vida.
+
+00:01:34.190 --> 00:01:36.520
+A pessoa informa a origem e o destino.
+
+00:01:36.520 --> 00:01:38.570
+Acompanha cada etapa da busca.
+
+00:01:38.570 --> 00:01:40.980
+Vê as paradas, na ordem da estrada.
+
+00:01:40.980 --> 00:01:46.607
+E recebe um roteiro, com uma explicação da
+IA para cada lugar, que pode ser editado
+
+00:01:46.607 --> 00:01:47.760
+e aberto no mapa.
+
+00:01:47.760 --> 00:01:51.760
+Só o deslizar dos cards ainda era uma tela
+provisória.
+
+00:01:52.760 --> 00:01:57.563
+Com essa versão, medimos uma viagem de
+Alegrete, no Rio Grande do Sul, até Vitória
+
+00:01:57.563 --> 00:01:58.860
+da Conquista, na Bahia.
+
+00:01:58.860 --> 00:02:01.540
+A primeira busca levou vinte e seis minutos.
+
+00:02:01.540 --> 00:02:05.170
+Com os lugares já guardados em cache,
+noventa e quatro segundos.
+
+00:02:05.170 --> 00:02:07.430
+A medição também mostrou problemas.
+
+00:02:07.430 --> 00:02:13.850
+A rota passava pelo Paraguai, e, em metade
+das paradas, a IA deu lugar ao plano B.
+
+00:02:14.860 --> 00:02:19.814
+As entregas de nove a doze foram revisadas e
+integradas juntas, no fim de novembro,
+
+00:02:19.814 --> 00:02:22.330
+e por isso marcam a mesma versão do código.
+
+00:02:22.330 --> 00:02:27.090
+Na nove, a triagem virou uma conversa, em
+que o app conhece o gosto da pessoa.
+
+00:02:27.090 --> 00:02:32.280
+Na dez, chegou o gesto central do Desvio:
+deslizar os lugares, com Bora ou Passo.
+
+00:02:32.280 --> 00:02:35.590
+E, se a pessoa mudar de ideia, dá para
+desfazer.
+
+00:02:36.590 --> 00:02:41.625
+Na onze, vieram o detalhe do lugar, o aviso
+de busca pronta no celular, e o perfil,
+
+00:02:41.625 --> 00:02:42.910
+com o gosto aprendido.
+
+00:02:42.910 --> 00:02:48.174
+Na doze, o filtro por categoria, e a área
+Seus Dados, para exportar tudo ou apagar a
+
+00:02:48.174 --> 00:02:48.550
+conta.
+
+00:02:48.550 --> 00:02:53.570
+A rota deixou de sair do Brasil, e o roteiro
+passou a planejar onde dormir.
+
+00:02:54.570 --> 00:02:58.880
+Na dezesseis, preparamos o Desvio para o uso
+real, com observabilidade.
+
+00:02:58.880 --> 00:03:03.390
+Os erros do app e do servidor podem ir para
+o Sentry, sem e-mail nem endereço.
+
+00:03:03.390 --> 00:03:07.550
+E cada etapa da busca gera um registro, com
+o tempo que levou.
+
+00:03:08.550 --> 00:03:11.070
+Os testes do coletor contam essa evolução.
+
+00:03:11.070 --> 00:03:15.484
+Eram oito, na atividade cinco, e chegaram a
+trezentos e trinta e cinco, na
+
+00:03:15.484 --> 00:03:16.080
+dezesseis.
+
+00:03:16.080 --> 00:03:18.210
+Mas o projeto ainda não terminou.
+
+00:03:18.210 --> 00:03:23.950
+Faltam os testes com usuários, uma viagem
+real de ponta a ponta, e ajustes no login.
+
+00:03:24.950 --> 00:03:29.519
+Esse é o Desvio, projeto de Leonardo,
+Guilherme e Emilly, para o Laboratório de
+
+00:03:29.519 --> 00:03:32.130
+Inteligência Artificial Aplicada, da
+Unipampa.
+
+00:03:32.130 --> 00:03:33.790
+Agradecemos a atenção.
+
+00:03:33.790 --> 00:03:35.700
+E bora pra estrada!
